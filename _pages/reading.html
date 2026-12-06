@@ -1,72 +1,87 @@
 ---
-layout: archive
+layout: default
 title: "Reading"
 permalink: /reading/
-author_profile: false
 reading_styles: true
 ---
 
-<section class="reading-page" aria-labelledby="reading-intro-title">
-  <div class="reading-intro">
-    <p class="reading-eyebrow">A personal research library</p>
-    <h2 id="reading-intro-title">Papers I’ve been reading</h2>
-    <p>Research papers and technical reports that have shaped my interests in language models, vision-language systems, and document AI.</p>
-  </div>
+<main class="reading-main" id="main" role="main">
+  <section class="reading-page" aria-labelledby="reading-title">
+    <header class="reading-heading">
+      <h1 id="reading-title">Reading</h1>
+    </header>
 
-  <div class="reading-tools">
-    <label class="reading-search-label" for="reading-search">Find a paper</label>
-    <input id="reading-search" class="reading-search" type="search" placeholder="Search titles, authors, or topics" autocomplete="off">
+    <div class="reading-tools">
+      <div class="reading-filters" role="group" aria-label="Filter papers by topic">
+        <button class="reading-filter is-active" type="button" data-topic="all" aria-pressed="true">All</button>
+        <button class="reading-filter" type="button" data-topic="LLM &amp; NLP" aria-pressed="false">LLM &amp; NLP</button>
+        <button class="reading-filter" type="button" data-topic="VLM &amp; Multimodal" aria-pressed="false">VLM &amp; Multimodal</button>
+        <button class="reading-filter" type="button" data-topic="OCR &amp; Document AI" aria-pressed="false">OCR &amp; Document AI</button>
+        <button class="reading-filter" type="button" data-topic="Computer Vision" aria-pressed="false">Computer Vision</button>
+        <button class="reading-filter" type="button" data-topic="Embeddings &amp; Retrieval" aria-pressed="false">Embeddings</button>
+      </div>
 
-    <div class="reading-filters" role="group" aria-label="Filter papers by topic">
-      <button class="reading-filter is-active" type="button" data-topic="all" aria-pressed="true">All</button>
-      <button class="reading-filter" type="button" data-topic="LLM &amp; NLP" aria-pressed="false">LLM &amp; NLP</button>
-      <button class="reading-filter" type="button" data-topic="VLM &amp; Multimodal" aria-pressed="false">VLM &amp; Multimodal</button>
-      <button class="reading-filter" type="button" data-topic="OCR &amp; Document AI" aria-pressed="false">OCR &amp; Document AI</button>
-      <button class="reading-filter" type="button" data-topic="Computer Vision" aria-pressed="false">Computer Vision</button>
-      <button class="reading-filter" type="button" data-topic="Embeddings &amp; Retrieval" aria-pressed="false">Embeddings &amp; Retrieval</button>
+      <div class="reading-search-wrap">
+        <label class="reading-visually-hidden" for="reading-search">Search papers by title, author, or topic</label>
+        <input id="reading-search" class="reading-search" type="search" placeholder="Search papers" autocomplete="off">
+        <p class="reading-result-count" id="reading-result-count" aria-live="polite">{{ site.data.reading.size }} papers</p>
+      </div>
     </div>
 
-    <p class="reading-result-count" id="reading-result-count" aria-live="polite">{{ site.data.reading.size }} papers</p>
-  </div>
+    {% assign reading_items = site.data.reading | sort: 'year' | reverse %}
+    <div class="reading-grid" id="reading-grid">
+      {% for item in reading_items %}
+        {% capture search_text %}{{ item.title }} {{ item.authors }} {{ item.year }} {{ item.topics | join: ' ' }}{% endcapture %}
+        {% assign primary_topic = item.topics | first %}
+        {% case primary_topic %}
+          {% when 'LLM & NLP' %}
+            {% assign badge_label = 'LLM' %}
+            {% assign badge_style = 'topic-llm' %}
+          {% when 'VLM & Multimodal' %}
+            {% assign badge_label = 'VLM' %}
+            {% assign badge_style = 'topic-vlm' %}
+          {% when 'OCR & Document AI' %}
+            {% assign badge_label = 'OCR' %}
+            {% assign badge_style = 'topic-ocr' %}
+          {% when 'Computer Vision' %}
+            {% assign badge_label = 'CV' %}
+            {% assign badge_style = 'topic-cv' %}
+          {% when 'Embeddings & Retrieval' %}
+            {% assign badge_label = 'EMB' %}
+            {% assign badge_style = 'topic-embeddings' %}
+        {% endcase %}
 
-  {% assign reading_items = site.data.reading | sort: 'year' | reverse %}
-  <div class="reading-grid" id="reading-grid">
-    {% for item in reading_items %}
-      {% capture search_text %}{{ item.title }} {{ item.authors }} {{ item.year }} {{ item.topics | join: ' ' }}{% endcapture %}
-      <article class="reading-card" data-reading-card data-topics="{{ item.topics | join: '||' | escape }}" data-search="{{ search_text | strip_html | downcase | escape }}">
         {% if item.highlighted_pdf %}
           {% assign destination = item.highlighted_pdf | relative_url %}
         {% else %}
           {% assign destination = item.source_url %}
         {% endif %}
-        <a class="reading-cover" href="{{ destination }}" target="_blank" rel="noopener noreferrer" aria-label="{% if item.highlighted_pdf %}Open highlighted copy of{% else %}Open official paper{% endif %} {{ item.title | escape }}">
-          <img src="{{ item.thumbnail | relative_url }}" alt="First page thumbnail for {{ item.title | escape }}" loading="lazy" decoding="async">
-          {% if item.highlighted_pdf %}
-            <span class="reading-cover-badge">My highlights</span>
-          {% else %}
-            <span class="reading-cover-badge reading-cover-badge--source">Official paper</span>
-          {% endif %}
-        </a>
 
-        <div class="reading-card-content">
-          <div class="reading-card-meta"><span>{{ item.year }}</span><span>{{ item.authors }}</span></div>
-          <h3><a href="{{ destination }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a></h3>
-          <ul class="reading-tags" aria-label="Topics">
-            {% for topic in item.topics %}
-              <li>{{ topic }}</li>
-            {% endfor %}
-          </ul>
-          {% if item.highlighted_pdf %}
-            <a class="reading-source-link" href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">Official paper <span aria-hidden="true">↗</span></a>
-          {% else %}
-            <a class="reading-source-link" href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">Open official paper <span aria-hidden="true">↗</span></a>
-          {% endif %}
-        </div>
-      </article>
-    {% endfor %}
-  </div>
+        <article class="reading-card" data-reading-card data-topics="{{ item.topics | join: '||' | escape }}" data-search="{{ search_text | strip_html | downcase | escape }}">
+          <a class="reading-cover" href="{{ destination }}" target="_blank" rel="noopener noreferrer" aria-label="{% if item.highlighted_pdf %}Open highlighted copy of{% else %}Open official paper{% endif %} {{ item.title | escape }}">
+            <img src="{{ item.thumbnail | relative_url }}" alt="First page thumbnail for {{ item.title | escape }}" loading="lazy" decoding="async">
+            <span class="reading-topic-badge {{ badge_style }}" title="{{ primary_topic | escape }}">{{ badge_label }}</span>
+            {% if item.highlighted_pdf %}
+              <span class="reading-highlight-indicator" role="img" title="My highlights" aria-label="Annotated copy available">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 6.3 3 3M5 19l4.3-1 9.8-9.8a2.1 2.1 0 0 0-3-3L6.3 15 5 19Z"/><path d="M4 21h16"/></svg>
+              </span>
+            {% endif %}
+          </a>
 
-  <p class="reading-empty" id="reading-empty" hidden>No papers match that search. Try another title or topic.</p>
-</section>
+          <div class="reading-card-content">
+            <h2><a href="{{ destination }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a></h2>
+            {% if item.highlighted_pdf %}
+              <a class="reading-source-icon" href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer" aria-label="Open the official paper for {{ item.title | escape }}" title="Official paper">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
+              </a>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <p class="reading-empty" id="reading-empty" hidden>No papers match that search. Try another title or topic.</p>
+  </section>
+</main>
 
 <script src="{{ '/assets/js/reading.js' | relative_url }}" defer></script>
