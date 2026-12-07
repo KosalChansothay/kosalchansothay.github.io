@@ -66,15 +66,16 @@ reading_styles: true
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 6.3 3 3M5 19l4.3-1 9.8-9.8a2.1 2.1 0 0 0-3-3L6.3 15 5 19Z"/><path d="M4 21h16"/></svg>
               </span>
             {% endif %}
+            <span class="reading-cover-overlay" aria-hidden="true">
+              <span class="reading-cover-cta">Open paper
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </span>
           </a>
 
           <div class="reading-card-content">
-            <h2><a href="{{ destination }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a></h2>
-            {% if item.highlighted_pdf %}
-              <a class="reading-source-icon" href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer" aria-label="Open the official paper for {{ item.title | escape }}" title="Official paper">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
-              </a>
-            {% endif %}
+            <h2><a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer" title="Open official paper">{{ item.title }}</a></h2>
+            <p class="reading-meta"><span class="reading-meta-year">{{ item.year }}</span><span class="reading-meta-sep" aria-hidden="true">&middot;</span><span class="reading-meta-authors">{{ item.authors }}</span></p>
           </div>
         </article>
       {% endfor %}
