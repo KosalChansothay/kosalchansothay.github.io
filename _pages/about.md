@@ -9,7 +9,7 @@ redirect_from:
 
 Welcome! I'm **Kosal Chansothay**, a Data Science graduate from the [Institute of Technology of Cambodia (ITC)](https://www.itc.edu.kh/), Department of Applied Mathematics and Statistics.
 
-I focus on **Machine Learning**, **Deep Learning**, and **Computer Vision**, with hands-on experience in building and fine-tuning language models, developing predictive pipelines, and practical model deployment under real-world resource constraints.
+I focus on **Deep Learning**, and **Computer Vision**, with hands-on experience in building and fine-tuning language models, developing predictive pipelines, and practical model deployment under real-world resource constraints.
 
 Research Interests
 ======
@@ -17,6 +17,14 @@ Research Interests
 
 Experience
 ======
+
+**Digital Staff** | ACLEDA Bank Plc. · Full-time  
+*Sep 2026 - Present · Phnom Penh, Cambodia · On-site*
+- Data Curation: Processed and curated large-scale audio datasets for Automatic Speech Recognition (ASR) model training.
+- System Design: Designed and built a meeting intelligence and summarization pipeline utilizing workers, task schedulers, and caching.
+- API Development: Built a cached Text-to-Speech (TTS) API to serve low-latency synthesized audio.
+- Deployment & DevOps: Executed automated service deployments on Kubernetes (K8S) using Makefile workflows and familiarized with container orchestration lifecycles.
+- LLM Research: Researched frontier LLM scaling laws and post-training alignment frameworks, specifically SFT, DPO, and GRPO.
 
 **AI and Data Science Intern** | General Department of Customs and Excise (GDCE)  
 *Feb 2026 - Aug 2026*
